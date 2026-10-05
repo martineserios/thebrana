@@ -143,7 +143,7 @@ Multi-account Gmail via IMAP with OS keyring credential storage.
 | `brana run <id> [--spawn]` | — | Create worktree + set in_progress, optionally spawn tmux |
 | `brana queue [--max 5] [--auto]` | — | Show next unblocked tasks with model recommendations |
 | `brana agents [kill <id>]` | — | List or kill active agents |
-| `brana transcribe <file> [--model base]` | — | Audio to text via whisper.cpp (`libwhisper.so.1` injected automatically from `$HOME/.local/lib`) |
+| `brana transcribe <file> [--model base]` | — | Audio to text via whisper.cpp (`libwhisper.so.1` injected automatically from `$HOME/.local/lib`). `--model`: `tiny`, `base` (default), `small`, `medium`, `large-v3`, `large-v3-turbo`, or a path to a ggml `.bin`; named models download to `~/.cache/whisper-models/` |
 | `brana version` | `bv` | Show CLI version |
 | `brana deploy` | — | Print deployment workflow (merge to main — no build step) |
 
