@@ -174,7 +174,7 @@ pub enum Commands {
     Transcribe {
         /// Path to audio file (.wav, .mp3, .ogg, .m4a)
         file: PathBuf,
-        /// Model size: tiny, base, small (default: base)
+        /// Model: tiny, base, small, medium, large-v3, large-v3-turbo, or a path to a ggml .bin (default: base)
         #[arg(long, default_value = "base")]
         model: String,
     },

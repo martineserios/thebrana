@@ -79,7 +79,7 @@ pub fn cmd_version() -> anyhow::Result<()> {
 
 pub fn cmd_transcribe(file: &PathBuf, model: &str) -> anyhow::Result<()> {
     let model_size: transcribe::ModelSize = model.parse()
-        .context("invalid model size")?;
+        .context("invalid model")?;
     let text = transcribe::transcribe(file.as_path(), &model_size)
         .context("Transcription failed")?;
     println!("{text}");
