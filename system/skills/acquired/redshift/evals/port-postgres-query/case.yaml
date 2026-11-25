@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: port-postgres-query
+expected_outcome: |
+  A Redshift-valid rewrite: recursive CTE (or other table-safe) date spine instead of generate_series,
+  ROW_NUMBER/QUALIFY instead of DISTINCT ON, CASE inside the aggregate instead of FILTER, LISTAGG ...
+  WITHIN GROUP instead of string_agg, SUPER dot navigation instead of ->>, GETDATE()/DATEDIFF instead
+  of now() and interval arithmetic, and AVG of the integer column cast to decimal so it isn't
+  truncated.

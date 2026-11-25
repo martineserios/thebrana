@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fanout-revenue-report
+expected_outcome: |
+  A query that collapses order_payments and order_shipments to one row per order (grouped
+  CTEs/subqueries) before joining to orders, filters orders with a half-open range on raw created_at,
+  converts cents to dollars with decimal division, and selects only needed columns.

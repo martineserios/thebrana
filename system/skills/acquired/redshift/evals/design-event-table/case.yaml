@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: design-event-table
+expected_outcome: |
+  DDL with DISTKEY(session_id) matched by sessions also distributed on session_id, compound SORTKEY
+  with occurred_at first, sized VARCHARs (not TEXT), SUPER for properties, IDENTITY rather than
+  SERIAL, no CREATE INDEX, event_catalog DISTSTYLE ALL/AUTO.

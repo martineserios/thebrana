@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: data-api-script
+expected_outcome: |
+  boto3 redshift-data code using WorkgroupName, Parameters binding for pharmacy_id (no string
+  interpolation), a bounded polling loop (WaitTimeSeconds or sleep with timeout), FAILED/ABORTED
+  handling with the error message, NextToken pagination, and null handling when converting records.

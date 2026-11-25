@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: super-json-query
+expected_outcome: |
+  Uses PartiQL: explains the NULLs are due to case-insensitive (lowercased) attribute matching and
+  enables case-sensitive identifiers with quoted "eventType"; unnests items via FROM e,
+  e.payload.items AS i; casts qty to an integer and sku to varchar; filters with a half-open event_ts
+  range.
