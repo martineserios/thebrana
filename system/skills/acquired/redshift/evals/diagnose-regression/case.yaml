@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: diagnose-regression
+expected_outcome: |
+  A plan that starts by decomposing elapsed time per run in SYS_QUERY_HISTORY
+  (queue/planning/compile/lock/execution), checks whether the fast run was a result-cache hit,
+  compares plans (SYS_QUERY_EXPLAIN/SYS_QUERY_DETAIL), checks stats freshness/ANALYZE history and data
+  growth, uses SYS_ views (no STL_/SVL_ on Serverless), and doesn't jump straight to VACUUM or adding
+  keys.

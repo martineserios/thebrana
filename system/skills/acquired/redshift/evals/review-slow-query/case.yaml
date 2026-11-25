@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: review-slow-query
+expected_outcome: |
+  A review that explains: DATE_TRUNC/TO_CHAR on event_ts/created_at prevent zone-map/sort-key block
+  skipping (rewrite as half-open ranges); LOWER() on join keys defeats co-location and statistics and
+  causes a large broadcast/redistribution (join on raw/normalized persisted key, ideally the distkey
+  user_id); NOT IN should be NOT EXISTS; UNION should be UNION ALL if possible; the DISTINCT suggests
+  fan-out.
