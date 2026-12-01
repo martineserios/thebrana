@@ -17,17 +17,12 @@ use crate::util;
 /// Older CC versions preserved underscores, so `resolve_handoff_path`
 /// tries both encodings as a fallback.
 fn encode_path(project_root: &std::path::Path) -> String {
-    project_root
-        .to_string_lossy()
-        .replace('/', "-")
-        .replace('_', "-")
+    util::encode_project_dir(project_root)
 }
 
 /// Encode with only `/` → `-` (legacy CC encoding that preserves underscores).
 fn encode_path_legacy(project_root: &std::path::Path) -> String {
-    project_root
-        .to_string_lossy()
-        .replace('/', "-")
+    util::encode_project_dir_legacy(project_root)
 }
 
 /// Resolve the CC project memory dir for a given project root.
@@ -156,6 +151,8 @@ mod tests {
     use std::path::Path;
 
     #[test]
+    // Reads HOME twice; #[serial] orders it against the tests that set_var("HOME").
+    #[serial_test::serial]
     fn resolve_memory_dir_encodes_path() {
         let root = Path::new("/home/user/projects/myrepo");
         let dir = resolve_memory_dir(root);
@@ -165,6 +162,8 @@ mod tests {
     }
 
     #[test]
+    // Reads HOME twice; #[serial] orders it against the tests that set_var("HOME").
+    #[serial_test::serial]
     fn resolve_memory_dir_replaces_underscores() {
         let root = Path::new("/home/user/enter_thebrana/thebrana");
         let dir = resolve_memory_dir(root);

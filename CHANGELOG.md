@@ -7,6 +7,68 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 2026-10-09 — ship dev→main, PR #1096 (v1.88.0; `/brana:ship` hardening, installed-mods guard, INCONCLUSIVE verdict, ADR-097)
+
+### Added
+- `/brana:ship` pre-flight runs CI's `tests` job in a throwaway **clone** (own `.git`, so it cannot touch the live ledger) with the `brana` build first on `PATH`; a red suite blocks unless shown to fail identically on `main`, and an incomplete sweep is reported as incomplete (t-3483)
+- `/brana:ship` waits and retries when a fresh PR has no checks yet, judges only **required** checks, reruns only the jobs GitHub never gave a runner (`gh run rerun --job`), and refuses a PR that is not `dev`'s own head (fork PR named `dev`); helper block executed against a stubbed `gh` by `tests/procedures/test-ship-hardening.sh` (t-3483)
+- `/brana:ship` Step 4 rebuilds and installs `brana-cli` after deploy with a runnable, symlink-aware backup, an atomic swap, `cmp` + `--help` verification and automatic restore (t-3483)
+- Installed-mods Law 3 guard: `mods-check.sh --installed` (+ weekly refusal canary), `bootstrap.sh` step 7i, `validate.sh` Check 77c — a plugin in the cache that calls `$.model`/`$.http`, or that the engine refuses, blocks the mods step (t-3493)
+- `INCONCLUSIVE` is a first-class verdict for the challenger and the runner evaluator; `brana backlog stacked-verdict` reports it as its own bucket (`judged.inconclusive`) instead of dropping it (t-3494)
+- ADR-097 (upstream band standing, v1.3) with three feature specs and the idea doc; ADR-098 retirement of the ADR-084 band is on `dev`, not shipped here
+
+### Fixed
+- `bootstrap.sh` 7i no longer aborts under `set -euo pipefail` when the mods checker dies with unindented output; `mods-check.sh` heredoc comments no longer contain apostrophes (stock bash 3.2 mis-parses them)
+- Weekly review 2026-10-09: PR attribution (#1093 = transcribe, #1094 = ADR-095/workspace CI), PR count and Pocock label corrected
+
+### Notes
+- **Rebuild `brana-cli` on every other machine after pulling `main`** — `bootstrap.sh` does not build it. Until then the INCONCLUSIVE wording reads as "0 judged". Done on this machine (installed binary byte-identical to the fresh build; `judged.inconclusive` present).
+- Shipped with the ship skill itself: this was the first ship run through the new procedure. The full sweep had one red suite, `tests/scripts/test-sync-state-hermetic.sh` (environment-only; fails identically on `main`). The advisory macOS CI job was still red/pending.
+- Not published: local `dev` carries the t-3503 session's ADR-084 band retirement (5 commits), which did not go through this ship's reviews.
+- Follow-ups: t-3499 (bootstrap stale-binary hints), t-3500 (execute the ship procedure's blocks in tests), t-3501 (sweep vs shared ledger), t-3504 (INCONCLUSIVE hardening), t-3505 (installed-mods guard hardening), t-3506 (ADR-097 cleanup), t-3502 (guard is point-in-time).
+
+### 2026-10-07 — ship dev→main, PR #1094 (v1.87.1; ADR-095 accepted, patterns cap, session summary JSON, workspace CI)
+
+### Fixed
+- Session summaries are stored as valid JSON: a set `SUMMARY_JSON` no longer gains a stray brace, and unparseable text is wrapped as `{raw}` and logged to `persist-failures.log` instead of stored raw (t-3458; 721 of 860 stored rows were malformed and are left as is)
+- The patterns cap is 100 (warn at 80) in the always-loaded rule and the creation template, matching `validate.sh` Check 31a; a consistency test reads the numbers from `validate.sh` (t-3476)
+- `backup-knowledge.sh` stays silent only when there is no brana-knowledge clone; with a clone but a missing or non-executable `backup.sh` it warns and exits 1 (on a company-managed Mac that is intentional: it never exports)
+
+### Added
+- CI runs the whole Rust workspace tests with ffmpeg available (t-3472)
+- ADR-095 accepted in its short form: one owner machine, a company tabz Mac that pulls only, notes in git and the DB off git, ruflo demoted to a rebuildable doc index after the recall spike (t-3468, t-3467)
+
+### Notes
+- Deployed in place: dev fast-forwarded onto main. The installed `brana` was not rebuilt (only a test-only CI change touched the CLI source since its build). The advisory macOS CI job is red (t-3469).
+
+### 2026-10-06 — ship dev→main, PR #1093 (v1.87.0; `brana transcribe` models + video, t-3470)
+
+### Added
+- `brana transcribe --model <name|path>` accepts any whisper.cpp ggml model; default is the largest installed (English-only `.en` models skipped while a multilingual one exists), `small` downloaded when none is installed (t-3470)
+- Video input (`mp4 mkv mov webm avi m4v`) and `--frames DIR --every N`: frames sampled with ffmpeg `select` and labelled with each frame's real `pts_time`, appended as a frame index to a timestamped transcript; frames are rolled back if a later step fails (t-3470)
+
+### Fixed
+- Model discovery follows symlinks and only accepts files with the ggml magic; downloads go to `.part-<pid>` and are renamed only when complete and valid (t-3470)
+- Converted audio uses a unique per-run temp file (was a shared `/tmp/brana-transcribe.wav`); the stray `--print-special false` whisper-cli argument is gone (t-3470)
+
+### Notes
+- `bootstrap.sh` does not rebuild the CLI: rebuild `brana-cli` and copy it to `~/.local/bin/brana` on every machine (done on this one). `--frames` needs ffmpeg ≥ 5.1. Follow-ups: t-3471 (scene detect), t-3472 (CI runs brana-cli tests), t-3473 (atomic manifest downloads). Advisory macOS CI still red (t-3469).
+
+### 2026-10-05 — ship dev→main, PR #1091 (v1.86.0; brana-mcp drain also in PR #1092, v1.85.2; cockpit mods harness, brana-mcp, hook fix, ADR-095)
+
+### Fixed
+- Pattern-promotion hook reads by exact key and never writes after a failed or empty read; stops stubbing every promoted pattern (t-3455)
+- `brana-mcp` answers unknown methods with `-32601` instead of going silent, and drains in-flight requests at stdin EOF (t-3414, t-3462)
+- `bootstrap.sh --check` no longer exits 3 when no `./mods/` entry exists; the 7g ruflo guard runs only once the marketplace lists a mod (t-3427, Gate 3)
+
+### Added
+- Cockpit mods enforcement harness: `mods/_shared`, `mods-check.sh --static/--engine`, validate Checks 77a/77b, bootstrap steps 7g/7h, pinned CLI in CI, `mods-drift.yml` (t-3443..t-3449)
+- ADR-096 cockpit surface as function-hook mods (accepted)
+- ADR-095 revised after the t-3442 challenge (one owner machine, company-managed Mac profile) with the t-3435 divergence amendment; brana-knowledge fetch-first guard and section-union export ship in that private repo
+
+### Notes
+- Deployed from a temporary worktree at main: local dev carried unshipped t-3470 commits and could not fast-forward. The advisory macOS CI job is red (test portability bugs, t-3469).
+
 ### 2026-10-02 — ship dev→main, PR #1083 (macOS portability, epic t-3372)
 
 ### Fixed

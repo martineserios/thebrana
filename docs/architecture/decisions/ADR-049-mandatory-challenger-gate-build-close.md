@@ -80,7 +80,7 @@ The `spec_says` field is mandatory — it gives the repair BUILD iteration a pre
 User choice presented:
 - **Fix now** — findings appended to task context as `sr_t` (Reflexion verbal self-reflection). Re-enter BUILD with findings visible. BUILD → validate.sh → Challenger iteration 2. If pass → CLOSE. If fail (iteration 2) → unconditional user surface.
 - **Override** — reason required, logged to task context. CLOSE proceeds with annotation.
-- **Abandon** — task marked blocked, session ends.
+- **Abandon** — stop; the task stays in_progress with a `Blocked:` note, session ends (amended t-3504: `blocked` is not a status — `validate_status` accepts pending, in_progress, completed, cancelled).
 
 **Hard cap: max 2 Challenger iterations.** After iteration 2, regardless of verdict, the gate presents an unconditional user surface: `["Override + reason | Abandon"]`. No iteration 3. This prevents P7 Recursive Decomposition.
 
@@ -130,6 +130,7 @@ Production numbers from RALPH (open-ralph-wiggum): average 1.4–1.8 outer itera
 - `docs/architecture/features/build-loop-redesign.md` — update architecture diagram (t-1868)
 - `docs/guide/workflows/build.md` — user-facing explanation (t-1871)
 - Behavioral test — verify gate fires correctly (t-1873)
+- 2026-10-07 (t-3494): the gate's verdict set gains INCONCLUSIVE (blocks CLOSE, no repair loop, gather-evidence recommended) — see [ADR-081](ADR-081-stacked-verdict-evidence-composition.md) D2 amendment for the parsing contract and precedence
 
 ## Research Foundation
 

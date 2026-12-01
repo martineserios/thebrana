@@ -42,6 +42,7 @@
 | UserPromptSubmit | `` | `signal-capture.sh` | 3000ms |
 | UserPromptSubmit | `` | `presence-refresh.sh` | 3000ms |
 | SessionStart | `` | `session-start.sh` | 10000ms |
+| SessionStart | `` | `mods-installed-check.sh` | 10000ms |
 | SessionStart | `` | `cc-changelog-check.sh` | — |
 | SubagentStart | `` | `subagent-context.sh` | 5000ms |
 | SubagentStart | `` | `subagent-tracker.sh` | 5000ms |
@@ -154,6 +155,12 @@ PostToolUse hook — sync MEMORY.md after a memory file is written.
 ### `memory-write-gate.sh`
 
 PreToolUse: Advisory gate on direct Write/Edit to typed memory files.
+
+**Gate:** Advisory
+
+### `mods-installed-check.sh`
+
+mods-installed-check.sh — SessionStart trigger for the installed-mods Law 3 scan (t-3502).
 
 **Gate:** Advisory
 
