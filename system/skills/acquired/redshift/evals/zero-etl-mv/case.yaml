@@ -2,6 +2,6 @@ schema_version: "1.1"
 name: zero-etl-mv
 expected_outcome: |
   Explains the zero-ETL destination database is read-only (can't create MVs/tables/views in
-  production_api), creates the MV in another writable database using three-part names, uses AUTO
+  app_replica), creates the MV in another writable database using three-part names, uses AUTO
   REFRESH YES, casts varchar(65535) columns like status to a sized varchar, and gives the MV its own
   DISTKEY/SORTKEY (sort on day).
