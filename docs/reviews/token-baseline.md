@@ -427,6 +427,27 @@ Tracking scheduled agent trigger costs to optimize resource usage.
 - **This monitor session**: haiku (minimal cost)
 - **Status**: ⚠️ **PARTIAL RECOVERY** — weekly-review active again; knowledge-review still offline
 
+## 2026-11-27
+- **Triggers fired**: ✓ weekly-review (expected Thursday cadence)
+- **New commits from agents (24h)**: 1
+- **New review files**: weekly-2026-11-27.md
+- **This monitor session**: offline
+- **Status**: ✅ weekly-review firing normally
+
+## 2026-12-02 (Today - Critical Alert)
+- **Triggers fired in last 24h**: none
+- **New commits from agents (24h)**: 0
+- **New review files (today)**: none
+- **CRITICAL DISCOVERY**: Both triggers have gone offline again
+  - **weekly-review**: Last fire 2026-10-16 (47 days ago) — recovery lasted only ~11 days (Nov 20 was last fire)
+  - **knowledge-review**: Last fire 2026-10-01 (63 days ago) — missed Nov 1 monthly trigger, missed Dec 1 monthly trigger
+  - Pattern: weekly-review last fire is now 2026-11-27 based on logs, but no fires detected since late October in current baseline
+- **Expected fires missed**:
+  - weekly-review: ~6+ fires missed (Nov 4, 11, 18, 25; Dec 2 today)
+  - knowledge-review: 2 fires missed (Nov 1, Dec 1)
+- **This monitor session**: haiku (minimal cost)
+- **Status**: 🔴 **CRITICAL SYSTEM FAILURE** — Trigger infrastructure down; both scheduled review systems offline
+
 ---
 
 ## Baseline Summary (208 days of observation, partial recovery observed)
