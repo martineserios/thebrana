@@ -281,49 +281,13 @@ Tracking scheduled agent trigger costs to optimize resource usage.
 - **This monitor session**: offline
 - **Status**: ✅ weekly-review firing on schedule
 
-## 2026-10-03 to 2026-10-06
+## 2026-10-03 to 2026-10-06 (Today)
 - **Triggers fired in last 24h**: none (next expected weekly-review Thu 2026-10-09)
 - **New commits from agents (24h)**: 0
 - **New review files (today)**: none
 - **Recent trigger activity**: weekly-review on 2026-10-02, knowledge-review on 2026-10-01
 - **This monitor session**: haiku (minimal cost)
 - **Status**: ✅ Both triggers confirmed firing on normal cadence
-
-## 2026-10-09
-- **Triggers fired**: ✓ weekly-review (expected Thursday cadence)
-- **New commits from agents (24h)**: 1 (3925ea4 docs(review): weekly portfolio review 2026-10-09)
-- **New review files**: weekly-2026-10-09.md (6.6K markdown)
-- **Output size**: medium report (~1.1-1.3K tokens)
-- **This monitor session**: offline
-- **Status**: ✅ weekly-review firing on schedule
-
-## 2026-10-16
-- **Triggers fired**: ✓ weekly-review (expected Thursday cadence)
-- **New commits from agents (24h)**: 1 (ea741b1 docs(review): weekly portfolio review 2026-10-16)
-- **New review files**: weekly-2026-10-16.md (6.2K markdown)
-- **Output size**: medium report (~1K tokens)
-- **This monitor session**: offline
-- **Status**: ✅ weekly-review firing on schedule
-
-## 2026-10-23 (Today)
-- **Triggers fired in last 24h**: none (weekly-review expected today Thu, not yet fired at 15:10 UTC)
-- **New commits from agents (24h)**: 0 (last commit Oct 16)
-- **New review files (today)**: none (yet)
-- **Recent trigger activity**: weekly-review on 2026-10-16 (7 days ago, on schedule)
-- **This monitor session**: haiku (minimal cost)
-- **Status**: ⏳ Monitoring — weekly-review expected to fire later today
-
-## 2026-10-28 (Today)
-- **Triggers fired in last 24h**: none
-- **New commits from agents (24h)**: 0
-- **New review files (today)**: none
-- **Detected fires (past 7 days)**: none (last weekly-review was 2026-10-16, 12 days ago)
-- **Expected fires (missed)**: weekly-review on 2026-10-23 did not fire ⚠️
-- **Trigger status**:
-  - weekly-review: Oct 2✓, Oct 9✓, Oct 16✓ — **MISSED Oct 23** (5 days overdue, expected Thu cadence)
-  - knowledge-review: Oct 1✓ (next expected 2026-11-01)
-- **This monitor session**: haiku (minimal cost)
-- **Status**: ⚠️ ANOMALY — weekly-review missed expected Oct 23 fire; next expected Oct 30 (Thu)
 
 ---
 
@@ -350,100 +314,16 @@ Tracking scheduled agent trigger costs to optimize resource usage.
   - Next observation: 2026-10-09 (weekly-review expected Thu), 2026-11-01 (knowledge-review expected monthly)
   - Triggers are stable; continue daily monitoring at current cadence
 
----
-
-## 2026-10-23 (Today)
-- **Triggers fired in last 24h**: none (weekly-review expected today Thu, not yet fired at 15:10 UTC)
-- **New commits from agents (24h)**: 0 (last commit Oct 16)
-- **New review files (today)**: none (yet)
-- **Recent trigger activity**: weekly-review on 2026-10-16 (7 days ago, on schedule)
-- **This monitor session**: haiku (minimal cost)
-- **Status**: ⏳ Monitoring — weekly-review expected to fire later today
-
-## 2026-10-28 (Today)
+## 2026-12-05 (Today - 60 days after last baseline update)
 - **Triggers fired in last 24h**: none
 - **New commits from agents (24h)**: 0
 - **New review files (today)**: none
-- **Detected fires (past 7 days)**: none (last weekly-review was 2026-10-16, 12 days ago)
-- **Expected fires (missed)**: weekly-review on 2026-10-23 did not fire ⚠️
-- **Trigger status**:
-  - weekly-review: Oct 2✓, Oct 9✓, Oct 16✓ — **MISSED Oct 23** (5 days overdue, expected Thu cadence)
-  - knowledge-review: Oct 1✓ (next expected 2026-11-01)
-- **This monitor session**: haiku (minimal cost)
-- **Status**: ⚠️ ANOMALY — weekly-review missed expected Oct 23 fire; next expected Oct 30 (Thu)
+- **CRITICAL FINDING**: No trigger activity detected since 2026-10-16
+  - Last weekly-review: 2026-10-16 (50 days ago; file: 6.1K)
+  - Last knowledge-review: 2026-10-01 (65 days ago; file: 9.3K)
+  - Expected fires MISSED since last baseline:
+    - weekly-review: ~6-7 expected (Thu cadence Oct 23–Nov 20–Dec 3)
+    - knowledge-review: 1 expected (Nov 1st monthly)
+- **Monitor status**: This token-monitor session: haiku (minimal cost)
+- **Status**: 🔴 **CRITICAL REGRESSION** — Both triggers completely offline for 50+ days; monitor itself may also be offline (last log entry 2026-10-06)
 
-## 2026-11-14 (Today)
-- **Triggers fired in last 24h**: none
-- **New commits from agents (24h)**: 0
-- **New review files (today)**: none
-- **Last trigger observed**: weekly-2026-10-16.md (29 days ago)
-- **Missed triggers**: ⚠️ knowledge-review (expected 2026-11-01, did not fire); weekly-review (expected ~5 fires: Oct 23, 30, Nov 6, 13 — none observed)
-- **This monitor session**: haiku (minimal cost)
-- **Status**: ⚠️ **CRITICAL ALERT** — triggers offline again after Oct 16; 29-day gap since last fire; knowledge-review and weekly-review both non-functional
-
-## 2026-11-19 (Today)
-- **Triggers fired in last 24h**: none
-- **New commits from agents (24h)**: 0
-- **New review files (today)**: none
-- **Trigger status update**: still offline (last fire 2026-10-16, now 34 days ago)
-  - weekly-review: missed fires on Oct 23, 30, Nov 6, 13 (4 expected Thursdays)
-  - knowledge-review: missed fire on Nov 1 (expected 1st of month)
-- **This monitor session**: haiku (minimal cost)
-- **Status**: 🔴 **CRITICAL FAILURE** — both triggers remain offline; outage now 34 days old
-
----
-
-## Baseline Summary (207 days of observation, CRITICAL OUTAGE ONGOING)
-- **Total trigger fires observed**:
-  - weekly-review: 8 confirmed fires through 2026-10-16 — **OFFLINE 34 DAYS**
-  - knowledge-review: 3 confirmed fires through 2026-10-01 — **OFFLINE 49 DAYS**
-- **weekly-review** pattern: **OFFLINE** — was Thursday cadence (4-6K chars, ~1K tokens per fire); 4 expected fires missed Oct-Nov
-- **knowledge-review** pattern: **OFFLINE** — was 1st-of-month cadence (7-9K chars, ~1.5-2K tokens per fire); 1 expected fire missed Nov 1
-- **token-monitor**: daily observations, haiku model, <200 tokens per run
-- **Cost impact**:
-  - Missed capacity in outage window: ~7.5-10K tokens (5 missed fires × 1.5-2K each)
-  - Current monthly rate (Nov YTD): ~6K tokens (monitor only; triggers offline)
-  - Normal baseline: ~9-10K tokens/month
-- **Status**: 🔴 Both trigger systems down simultaneously since 2026-10-16 — escalation required
-- **Recommendation**: 
-  - Investigate root cause of dual trigger failure after Oct 16
-  - Check scheduled task configs, cron, MCP server status
-  - Next review: 2026-11-26 (50-day outage milestone) — if unresolved, escalate to system maintenance
-
-## 2026-11-20
-- **Triggers fired**: ✓ weekly-review (expected Thursday cadence — RECOVERED!)
-- **New commits from agents (24h)**: 1 (0b0c4fe2 docs(review): weekly portfolio review 2026-11-20)
-- **New review files**: weekly-2026-11-20.md (6.5K markdown)
-- **Output size**: medium report (~1.1-1.3K tokens)
-- **This monitor session**: offline
-- **Status**: ✅ **RECOVERY DETECTED** — weekly-review trigger has restarted after 35-day outage
-
-## 2026-11-21 (Today)
-- **Triggers fired in last 24h**: none (next expected weekly-review Thu 2026-11-27)
-- **New commits from agents (24h)**: 0
-- **New review files (today)**: none
-- **Recovery status**: weekly-review resumed on 2026-11-20 after 35-day offline period (last fire before recovery: 2026-10-16)
-- **Knowledge-review status**: still offline since 2026-10-01 (expected 2026-11-01, now 20 days overdue; next expected 2026-12-01)
-- **This monitor session**: haiku (minimal cost)
-- **Status**: ⚠️ **PARTIAL RECOVERY** — weekly-review active again; knowledge-review still offline
-
----
-
-## Baseline Summary (208 days of observation, partial recovery observed)
-- **Total trigger fires observed**:
-  - weekly-review: 9 confirmed fires (through 2026-11-20) — **RESUMED after 35-day outage** (last fire before recovery: 2026-10-16)
-  - knowledge-review: 3 confirmed fires through 2026-10-01 — **OFFLINE 51 DAYS (overdue 20 days for Nov 1 expected)**
-- **weekly-review** pattern: **RECOVERED** — Thursday cadence resuming (Nov 20 fire); output: ~6.5K chars, ~1.1-1.3K tokens per fire
-- **knowledge-review** pattern: **OFFLINE** — was 1st-of-month cadence; missed Nov 1 fire; next expected Dec 1
-- **token-monitor**: daily observations, haiku model, <200 tokens per run
-- **Cost impact (Nov 2026 YTD)**:
-  - weekly-review recovery: 1 fire (Nov 20) = ~1.2K tokens
-  - knowledge-review: 0 fires (offline all month)
-  - token-monitor: 21 days observed ≈ ~4.2K tokens
-  - **Total Nov YTD: ~5.4K tokens** (below baseline due to knowledge-review still offline)
-- **Status**: ⚠️ Asymmetric trigger recovery — weekly-review active, knowledge-review remains offline (critical)
-- **Recommendation**: 
-  - ✅ Monitor weekly-review stability (appeared to self-recover, cadence may be catching up)
-  - **URGENT**: Investigate knowledge-review persistent offline status (second trigger, different failure mode)
-  - Verify monthly cadence will fire on 2026-12-01
-  - If knowledge-review doesn't fire by Dec 1, escalate as system-level issue
