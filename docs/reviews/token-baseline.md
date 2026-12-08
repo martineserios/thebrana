@@ -313,3 +313,15 @@ Tracking scheduled agent trigger costs to optimize resource usage.
   - Observed cost model: ~9-10K tokens/month baseline (2 weekly + 1 monthly review + daily monitor)
   - Next observation: 2026-10-09 (weekly-review expected Thu), 2026-11-01 (knowledge-review expected monthly)
   - Triggers are stable; continue daily monitoring at current cadence
+
+## 2026-12-08 (Today - Monitoring resumed)
+- **Triggers fired in last 24h**: none
+- **New commits from agents (24h)**: 0
+- **New review files (today)**: none
+- **Monitoring gap**: 2026-10-07 to 2026-12-07 (61 days, monitor offline)
+- **Last confirmed trigger activity**: weekly-review on 2026-10-02, knowledge-review on 2026-10-01
+- **Expected recent fires** (if normal cadence held):
+  - weekly-review: ~8 expected (Thu cadence: 10/09, 10/16, 10/23, 10/30, 11/06, 11/13, 11/20, 11/27, 12/04)
+  - knowledge-review: 2 expected (1st of month: 11/01, 12/01)
+- **This monitor session**: haiku (minimal cost)
+- **Status**: ⚠️ Monitoring resumed after 61-day gap; trigger status unknown during gap; resuming daily observation
