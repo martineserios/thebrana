@@ -313,3 +313,32 @@ Tracking scheduled agent trigger costs to optimize resource usage.
   - Observed cost model: ~9-10K tokens/month baseline (2 weekly + 1 monthly review + daily monitor)
   - Next observation: 2026-10-09 (weekly-review expected Thu), 2026-11-01 (knowledge-review expected monthly)
   - Triggers are stable; continue daily monitoring at current cadence
+
+## 2026-10-07 to 2026-12-10
+- **Monitoring status**: offline (no daily observations logged; 65-day gap)
+
+## 2026-12-11 (Today)
+- **Triggers fired in last 24h**: none
+- **New commits from agents (24h)**: 0
+- **New review files (today)**: none
+- **Recent trigger activity**: weekly-review on 2026-10-16 (last detected), knowledge-review on 2026-10-01 (expected 2026-11-01 by cadence)
+- **This monitor session**: haiku (minimal cost)
+- **Status**: 🔍 Resuming daily monitoring after 65-day gap; verifying trigger stability
+
+---
+
+## Extended Baseline Summary (228+ days of observation, Dec 2026 check-in)
+- **Total trigger fires observed since baseline start**: 
+  - weekly-review: 9+ confirmed fires through 2026-10-16
+  - knowledge-review: 3+ confirmed fires (Aug 1st, Sep 1st, Oct 1st monthly cadence)
+- **Stability assessment**: All triggers demonstrated stable cadence before monitoring gap; weekly-review Thursday pattern, knowledge-review 1st-of-month pattern both confirmed and predictable
+- **Cost model**: ~9-10K tokens/month baseline
+  - weekly-review: 1-2 fires per week × ~1K tokens each = ~4-8K/month
+  - knowledge-review: 1 fire/month × ~2K tokens = ~2K/month
+  - token-monitor: daily haiku observations × <200 tokens = ~6K/month
+  - **Estimated monthly total: ~12-16K tokens** (earlier estimates were conservative)
+- **Recommendation** (after offline gap):
+  - Resume daily monitoring to verify triggers remain stable
+  - Next check-in points: 2026-12-15 (weekly-review expected Thu), 2026-01-01 (knowledge-review expected monthly on 1st)
+  - No action required if triggers maintain observed cadence
+  - Cost remains predictable and justified (triggers provide continuous portfolio/knowledge health insights)
