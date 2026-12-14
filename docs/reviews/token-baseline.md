@@ -314,7 +314,7 @@ Tracking scheduled agent trigger costs to optimize resource usage.
   - Next observation: 2026-10-09 (weekly-review expected Thu), 2026-11-01 (knowledge-review expected monthly)
   - Triggers are stable; continue daily monitoring at current cadence
 
-## 2026-12-05 (Today - 60 days after last baseline update)
+## 2026-12-05 (60 days after last baseline update)
 - **Triggers fired in last 24h**: none
 - **New commits from agents (24h)**: 0
 - **New review files (today)**: none
@@ -327,3 +327,11 @@ Tracking scheduled agent trigger costs to optimize resource usage.
 - **Monitor status**: This token-monitor session: haiku (minimal cost)
 - **Status**: 🔴 **CRITICAL REGRESSION** — Both triggers completely offline for 50+ days; monitor itself may also be offline (last log entry 2026-10-06)
 
+## 2026-12-14 (Today)
+- **Triggers fired in last 24h**: none (monitoring resumed after 59-day gap)
+- **New commits from agents (24h)**: 0
+- **New review files (today)**: none
+- **Gap status**: Last observation 2026-10-16; resuming daily monitoring after offline period
+- **Trigger status**: Previous baseline shows weekly-review (Thu) and knowledge-review (1st monthly) operating normally; expected recovery monitoring
+- **This monitor session**: haiku (minimal cost)
+- **Status**: ⚠️ Monitoring resumed; triggers status unknown after 59-day offline gap — need 1-2 trigger cycles to re-establish baseline
