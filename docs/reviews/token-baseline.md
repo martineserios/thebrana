@@ -335,3 +335,14 @@ Tracking scheduled agent trigger costs to optimize resource usage.
 - **Trigger status**: Previous baseline shows weekly-review (Thu) and knowledge-review (1st monthly) operating normally; expected recovery monitoring
 - **This monitor session**: haiku (minimal cost)
 - **Status**: ⚠️ Monitoring resumed; triggers status unknown after 59-day offline gap — need 1-2 trigger cycles to re-establish baseline
+
+## 2026-12-20 (Today - 6 days after resume)
+- **Triggers fired in last 24h**: none
+- **New commits from agents (24h)**: 0
+- **New review files (today)**: none
+- **CRITICAL ESCALATION**: No recovery detected in 6 days since monitoring resumed
+  - Last trigger: 2026-10-16 (weekly-review) = 65 days offline
+  - Expected fires MISSED: ~9 weekly + 1 knowledge-review = 10+ fires
+  - No sign of trigger recovery (would expect weekly Thu fire on 2026-12-19 or earlier)
+- **This monitor session**: haiku (minimal cost)
+- **Status**: 🔴 **CRITICAL — NO RECOVERY** — All triggers remain completely offline for 65 days despite monitoring resume; escalation recommended
