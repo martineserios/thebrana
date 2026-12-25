@@ -313,3 +313,35 @@ Tracking scheduled agent trigger costs to optimize resource usage.
   - Observed cost model: ~9-10K tokens/month baseline (2 weekly + 1 monthly review + daily monitor)
   - Next observation: 2026-10-09 (weekly-review expected Thu), 2026-11-01 (knowledge-review expected monthly)
   - Triggers are stable; continue daily monitoring at current cadence
+
+## 2026-12-25 (Today)
+- **Triggers fired in last 24h**: none
+- **New commits from agents (24h)**: 0
+- **New review files (today)**: none
+- **CRITICAL ALERT**: Both scheduled triggers offline
+  - weekly-review: **70 days since last fire** (2026-10-16; expected fires: Oct 23/30, Nov 6/13/20/27, Dec 4/11/18/25 = 8 missed)
+  - knowledge-review: **86 days since last fire** (2026-10-01; expected fires: Nov 1, Dec 1 = 2 missed)
+- **Last trigger activity**: weekly-2026-10-16.md, knowledge-2026-10-01.md
+- **This monitor session**: haiku (minimal cost)
+- **Status**: 🔴 **CRITICAL FAILURE** — Both triggers offline; 10+ expected fires missed since Oct 16
+
+---
+
+## URGENT BASELINE SUMMARY (Critical Status)
+- **Total trigger fires observed in full baseline (Apr–Oct)**: 
+  - weekly-review: 8 fires (stable Thu cadence through Oct 2)
+  - knowledge-review: 3 fires (stable 1st-of-month cadence through Oct 1)
+- **CURRENT STATUS (Nov–Dec 2026)**: **BOTH TRIGGERS OFFLINE 70+ DAYS**
+  - weekly-review: **8 expected fires missed** (Oct 23–Dec 25)
+  - knowledge-review: **2 expected fires missed** (Nov 1, Dec 1)
+- **Cost Impact**: 
+  - Expected Nov–Dec cost: ~15–18K tokens (8 weekly + 2 monthly reviews + daily monitor)
+  - Actual Nov–Dec cost: ~1.2K tokens (monitor only; triggers offline)
+  - **Savings: ~16–17K tokens** (triggers offline preventing normal spending)
+  - **Trade-off: Loss of weekly + monthly insights** (portfolio review and knowledge audits not running)
+- **Recommendation**: 
+  - **URGENT**: Investigate why both triggers stopped after 2026-10-02 (weekly) and 2026-10-01 (knowledge)
+  - Check trigger configuration, scheduler health, and agent connectivity
+  - Next milestones: 2026-12-25 (this date, should have weekly-review if operational) and Jan 1 (knowledge-review)
+  - If triggers remain offline through Jan 1, escalate to infrastructure team
+  - Resumption will restore ~1.5K tokens/week spend (acceptable trade-off for regaining insights)
